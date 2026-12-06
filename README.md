@@ -21,6 +21,16 @@ Ownership boundaries:
 
 Historical Terraform state/configuration from the former Kubernetes repository remains under local, Git-ignored `state-archive/`. Those files are not active roots or an alternate source of truth. No service-host stack is active.
 
+The `opengym.krapulax.dev` Access application uses the shared bypass
+policy so the openGym iPhone app can pair and sync without Cloudflare Access
+intercepting its API requests. This exposes openGym's own sign-in to the
+internet. Roll out [the internal openGym deployment](https://github.com/fabricesemti80/home-dc-kubernetes/pull/677)
+and create its first admin profile before merging the dependent public-route
+PR; that PR enables invite-only signup and publishes public DNS. Run
+`task cloudflare:plan` and inspect the Access application change before
+applying. Revert the `zero_trust_apps.opengym` entry and apply to remove the
+Access application if the public route is retired.
+
 ## Tasks
 
 Root tasks run across both active roots (Cloudflare first, then Proxmox):

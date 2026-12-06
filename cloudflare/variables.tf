@@ -84,6 +84,13 @@ locals {
       session_hours = 720
       auto_redirect = false
     }
+    "opengym" = {
+      name          = "openGym"
+      subdomain     = "opengym"
+      policy_type   = "bypass"
+      session_hours = 720
+      auto_redirect = false
+    }
     "litellm" = {
       name          = "LiteLLM API"
       subdomain     = "litellm"

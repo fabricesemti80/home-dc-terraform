@@ -103,7 +103,7 @@ locals {
       subdomain     = "hermes"
       policy_type   = "allow"
       session_hours = 24
-      auto_redirect = true
+      auto_redirect = false
     }
   }
 }

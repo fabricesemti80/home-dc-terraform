@@ -105,5 +105,14 @@ locals {
       session_hours = 24
       auto_redirect = false
     }
+    # Gateway Webapp for Hermes Mobile: Hermes authenticates it itself (deployment
+    # session token); an Access login in front would block the mobile app.
+    "hermes-app" = {
+      name          = "Hermes Webapp"
+      subdomain     = "hermes-app"
+      policy_type   = "bypass"
+      session_hours = 720
+      auto_redirect = false
+    }
   }
 }

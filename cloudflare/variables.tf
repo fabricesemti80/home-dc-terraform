@@ -98,5 +98,12 @@ locals {
       session_hours = 720
       auto_redirect = false
     }
+    "hermes" = {
+      name          = "Hermes Agent"
+      subdomain     = "hermes"
+      policy_type   = "allow"
+      session_hours = 24
+      auto_redirect = true
+    }
   }
 }
